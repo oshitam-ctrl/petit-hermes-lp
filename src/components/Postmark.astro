@@ -1,0 +1,30 @@
+---
+interface Props {
+  top?: string;
+  left?: string;
+  right?: string;
+  bottom?: string;
+  rotate?: number;
+  class?: string;
+}
+
+const {
+  top,
+  left,
+  right,
+  bottom,
+  rotate = -14,
+  class: className = '',
+} = Astro.props;
+
+const positions = [
+  top ? `top:${top}` : '',
+  left ? `left:${left}` : '',
+  right ? `right:${right}` : '',
+  bottom ? `bottom:${bottom}` : '',
+  `transform: rotate(${rotate}deg)`,
+].filter(Boolean).join('; ');
+---
+<span class:list={['postmark', className]} style={positions} aria-hidden="true">
+  <slot>Kitahiroshima<br>spring<br>2026</slot>
+</span>

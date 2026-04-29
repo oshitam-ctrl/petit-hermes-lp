@@ -1,0 +1,9 @@
+---
+interface Props {
+  number: string;
+  label?: string;
+}
+
+const { number, label } = Astro.props;
+---
+<span class="page-num">page {number}{label ? ` ／ ${label}` : ''}</span>

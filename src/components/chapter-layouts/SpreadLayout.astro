@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import PageNum from '../PageNum.astro';
+
+interface Props {
+  chapter: CollectionEntry<'chapters'>;
+}
+
+const { chapter } = Astro.props;
+const { data } = chapter;
+const { Content } = await render(chapter);
+---
+<section
+  id={`s${data.order}`}
+  class="chapter paper paper-noise page-corner-fold left"
+  data-narrator={data.narrator}
+  aria-labelledby={`s${data.order}-title`}
+>
+  <PageNum number={String(data.order).padStart(2, '0')} label={data.eyebrow} />
+
+  <div class="spread fade-in" data-fade>
+    <div class="page left">
+      <span class="eyebrow"><span class="num">{String(data.order).padStart(2, '0')}</span>{data.eyebrow}</span>
+      {data.fairyImage && (
+        <div class="left-image">
+          <Image
+            src={data.fairyImage}
+            alt="春の籠を抱える妖精たち。プチヘルメース公式マスコット"
+            widths={[360, 540, 720]}
+            sizes="(max-width: 768px) 80vw, 36vw"
+          />
+        </div>
+      )}
+      {data.notePin && (
+        <p class="left-caption">
+          <Fragment set:html={data.notePin.text.replace(/、/g, '、<br>')} />
+        </p>
+      )}
+    </div>
+
+    <div class="page right">
+      <hr class="rule-wavy short" />
+      <h2 id={`s${data.order}-title`} class="display-md spread-title">{data.title}</h2>
+      <div class="spread-body">
+        <Content />
+      </div>
+      <hr class="rule-wavy short" />
+
+      <div class="spread-seal">
+        <div class="wax" aria-hidden="true">P</div>
+        <span class="serif-en seal-label">
+          sealed in the<br>old school's kitchen
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .chapter {
+    padding: 96px 24px;
+  }
+  .left-image {
+    margin: 24px auto;
+    max-width: 320px;
+    text-align: center;
+  }
+  .left-image :global(img) {
+    width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
+    filter: drop-shadow(0 6px 18px rgba(80,65,30,0.18));
+  }
+  .left-caption {
+    font-family: "Yomogi", cursive;
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    text-align: center;
+    margin: 16px 0 0;
+  }
+  .spread-title {
+    margin: 0 0 4px;
+    font-weight: 500;
+    line-height: 2.1;
+    letter-spacing: 0.08em;
+  }
+  .spread-body :global(p) {
+    font-family: "Yomogi", cursive;
+    font-size: clamp(15px, 1.6vw, 19px);
+    line-height: 2;
+    color: var(--ink-soft);
+    margin: 12px 0 0;
+  }
+  .spread-seal {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .seal-label {
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    color: var(--ink-faint);
+  }
+</style>

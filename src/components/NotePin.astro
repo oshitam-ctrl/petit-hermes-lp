@@ -1,0 +1,13 @@
+---
+interface Props {
+  tilt?: 'l' | 'r';
+  class?: string;
+  style?: string;
+}
+
+const { tilt = 'l', class: className = '', style = '' } = Astro.props;
+const tiltClass = tilt === 'r' ? 'tilt-r' : '';
+---
+<span class:list={['note-pin', tiltClass, className]} style={style} aria-hidden="true">
+  <slot />
+</span>

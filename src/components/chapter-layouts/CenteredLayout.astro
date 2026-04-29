@@ -1,0 +1,68 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Polaroid from '../Polaroid.astro';
+import PageNum from '../PageNum.astro';
+
+interface Props {
+  chapter: CollectionEntry<'chapters'>;
+}
+
+const { chapter } = Astro.props;
+const { data } = chapter;
+const { Content } = await render(chapter);
+---
+<section
+  id={`s${data.order}`}
+  class="chapter paper paper-noise page-corner-fold"
+  data-narrator={data.narrator}
+  aria-labelledby={`s${data.order}-title`}
+>
+  <PageNum number={String(data.order).padStart(2, '0')} label={data.eyebrow} />
+  <div class="chapter-inner">
+    <div class="centered fade-in" data-fade>
+      <div class="eyebrow"><span class="num">{String(data.order).padStart(2, '0')}</span>{data.eyebrow}</div>
+      <h2 id={`s${data.order}-title`} class="display-lg centered-title">{data.title}</h2>
+      <hr class="rule-hand centered-rule" />
+      <div class="centered-body body-lg">
+        <Content />
+      </div>
+    </div>
+
+    {data.poseImages && data.poseImages.length > 0 && (
+      <div class="circle-grid fade-in" data-fade>
+        {data.poseImages.map((src, i) => (
+          <Polaroid
+            src={src}
+            alt={data.poseCaptions?.[i] ?? data.title}
+            caption={data.poseCaptions?.[i]}
+            tilt={i % 2 === 0 ? 'l' : 'r'}
+            width={240}
+          />
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .chapter { padding: 96px 24px; }
+  .centered { text-align: center; }
+  .centered-title { margin: 16px 0 0; }
+  .centered-rule { margin-left: auto; margin-right: auto; }
+  .centered-body :global(p) {
+    max-width: 640px;
+    margin: 16px auto 0;
+  }
+  .circle-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+  @media (max-width: 768px) {
+    .circle-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+</style>

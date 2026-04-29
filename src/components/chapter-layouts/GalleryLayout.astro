@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Polaroid from '../Polaroid.astro';
+import PageNum from '../PageNum.astro';
+
+interface Props {
+  chapter: CollectionEntry<'chapters'>;
+}
+
+const { chapter } = Astro.props;
+const { data } = chapter;
+const { Content } = await render(chapter);
+---
+<section
+  id={`s${data.order}`}
+  class="chapter paper-light paper-noise page-corner-fold left"
+  data-narrator={data.narrator}
+  aria-labelledby={`s${data.order}-title`}
+>
+  <PageNum number={String(data.order).padStart(2, '0')} label={data.eyebrow} />
+  <div class="chapter-inner">
+    <div class="fade-in" data-fade>
+      <div class="eyebrow"><span class="num">{String(data.order).padStart(2, '0')}</span>{data.eyebrow}</div>
+      <h2 id={`s${data.order}-title`} class="display-lg">{data.title}</h2>
+      <hr class="rule-hand" />
+      <div class="gallery-body body-lg">
+        <Content />
+      </div>
+    </div>
+
+    {data.fairyImage && (
+      <figure class="fairies-hero fade-in" data-fade>
+        <Image
+          src={data.fairyImage}
+          alt="籠を持つ三人の妖精。プチヘルメース公式マスコット"
+          widths={[640, 960, 1280, 1600]}
+          sizes="(max-width: 768px) 92vw, 1080px"
+        />
+      </figure>
+    )}
+
+    {data.poseImages && data.poseImages.length > 0 && (
+      <div class="yeast-grid fade-in" data-fade>
+        {data.poseImages.map((src, i) => (
+          <Polaroid
+            src={src}
+            alt={data.poseCaptions?.[i] ?? data.title}
+            caption={data.poseCaptions?.[i]}
+            tilt={i % 3 === 0 ? 'l' : i % 3 === 1 ? null : 'r'}
+            width={280}
+            aspectRatio="1 / 1"
+          />
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .chapter { padding: 96px 24px; }
+  .gallery-body :global(p) {
+    max-width: 720px;
+    margin: 0 0 12px;
+  }
+  .fairies-hero {
+    width: 100%;
+    margin: 32px 0;
+    position: relative;
+  }
+  .fairies-hero :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: var(--shadow-deep);
+  }
+  .yeast-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 56px;
+  }
+  @media (max-width: 768px) {
+    .yeast-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+  }
+</style>

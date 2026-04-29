@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Letter from '../layouts/Letter.astro';
+import Chapter from '../components/Chapter.astro';
+import PageTurn from '../components/PageTurn.astro';
+
+const chapters = (await getCollection('chapters')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+<Letter>
+  {chapters.map((chapter) => (
+    <>
+      <Chapter chapter={chapter} />
+      {chapter.data.id === 'rose' && <PageTurn />}
+    </>
+  ))}
+</Letter>

@@ -1,0 +1,540 @@
+/* ============================================================
+   プチヘルメース ／ 実験ブランドLP 2026春 v2
+   グローバルスタイル(CSS変数・リセット・タイポ・絵本装飾語彙)
+   ============================================================ */
+
+:root {
+  /* Petit層 公式色 */
+  --petit-olive:        #5C6B4A;
+  --petit-olive-deep:   #3F4A33;
+  --petit-cream:        #E8DEC8;
+  --petit-cream-light:  #F2EBD8;
+  --petit-cream-deep:   #D4C4A0;
+  --rosa-pale:          #D89E96;
+  --rosa-deep:          #A85F58;
+  --wheat-gold:         #C8A66B;
+  --forest-green:       #4A6741;
+
+  /* 紙・便箋 */
+  --paper:        #E8DEC8;
+  --paper-light:  #F2EBD8;
+  --paper-warm:   #E2D6BA;
+  --paper-deep:   #D4C4A0;
+  --paper-edge:   #B0A07B;
+  --letter:       #F2E9CD;
+  --letter-edge:  #D6C69B;
+
+  /* インク */
+  --ink:          #3A2E20;
+  --ink-soft:     #5A4F3F;
+  --ink-faint:    #8B7E68;
+  --pencil:       #3A342A;
+  --pencil-soft:  rgba(58,46,32,0.40);
+
+  /* 罫線 */
+  --rule:         rgba(58,46,32,0.32);
+  --rule-faint:   rgba(58,46,32,0.14);
+
+  /* アクセント */
+  --accent:       var(--petit-olive);
+  --accent-deep:  var(--petit-olive-deep);
+
+  /* シャドウ */
+  --shadow-soft:  0 2px 4px rgba(0,0,0,0.05), 0 12px 30px rgba(60,50,30,0.16);
+  --shadow-deep:  0 4px 8px rgba(0,0,0,0.08), 0 22px 50px rgba(60,50,30,0.24);
+  --shadow-letter:0 1px 0 rgba(255,255,255,0.5) inset, 0 12px 28px rgba(80,65,30,0.18), 0 28px 60px rgba(60,50,15,0.10);
+}
+
+/* ─── リセット ───────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  font-family: "Shippori Mincho", "Yu Mincho", "游明朝", serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.85;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+
+/* ─── タイポグラフィ ─────────────────── */
+.serif    { font-family: "Shippori Mincho", "Yu Mincho", "游明朝", serif; }
+.serif-en { font-family: "Cormorant Garamond", serif; font-weight: 300; }
+.sans-en  { font-family: "Inter", "Lato", sans-serif; font-weight: 400; }
+.hand     { font-family: "Yomogi", "Klee One", "Zen Kurenaido", serif; }
+.hand-2   { font-family: "Zen Kurenaido", "Yomogi", serif; }
+
+.display-xl {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 500;
+  font-size: clamp(56px, 9vw, 104px);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+.display-lg {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 500;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  margin: 0 0 24px;
+}
+.display-md {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 500;
+  font-size: clamp(24px, 3.5vw, 36px);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  margin: 0 0 20px;
+}
+.body-lg {
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 2.1;
+  color: var(--ink-soft);
+}
+.body-md {
+  font-size: clamp(14px, 1.4vw, 16px);
+  line-height: 2;
+  color: var(--ink-soft);
+}
+.hand-note {
+  font-family: "Yomogi", cursive;
+  font-size: clamp(15px, 1.6vw, 19px);
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+.eyebrow {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 400; font-style: italic;
+  font-size: clamp(13px, 1.3vw, 16px);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.eyebrow .num {
+  font-style: normal;
+  margin-right: 14px;
+  letter-spacing: 0;
+}
+
+/* ─── 紙地 ───────────────────────────── */
+.paper {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 80% 70% at 30% 18%, rgba(255,250,230,0.55), transparent 70%),
+    radial-gradient(ellipse 60% 70% at 92% 92%, rgba(220,170,90,0.22), transparent 65%);
+}
+.paper-warm { background-color: var(--paper-warm); }
+.paper-light { background-color: var(--paper-light); }
+
+.paper-noise {
+  position: relative;
+}
+.paper-noise::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.32  0 0 0 0 0.24  0 0 0 0 0.13  0 0 0 0.45 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 240px 240px;
+  mix-blend-mode: multiply;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── ページ番号(絵本風) ───────────── */
+.page-num {
+  position: absolute;
+  top: 32px; left: 32px;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 0.32em;
+  color: var(--ink-faint);
+  text-transform: lowercase;
+  z-index: 5;
+}
+.page-num::before {
+  content: "—— ";
+  letter-spacing: 0;
+}
+
+/* ─── 紙の角の折れ目 ───────────────── */
+.page-corner-fold {
+  position: relative;
+}
+.page-corner-fold::after {
+  content: "";
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, transparent 50%, var(--paper-deep) 50%);
+  box-shadow:
+    -2px -2px 6px rgba(60,40,15,0.18) inset,
+    -1px -1px 0 rgba(80,60,30,0.20);
+  pointer-events: none;
+  z-index: 4;
+}
+.page-corner-fold.left::after {
+  right: auto; left: 0;
+  background: linear-gradient(225deg, transparent 50%, var(--paper-deep) 50%);
+  box-shadow:
+    2px -2px 6px rgba(60,40,15,0.18) inset,
+    1px -1px 0 rgba(80,60,30,0.20);
+}
+
+/* ─── 罫線 ─────────────────────────── */
+.rule-soft { height: 1px; background: var(--rule-faint); border: 0; margin: 32px 0; }
+.rule-hand {
+  display: block;
+  width: 80px; height: 2px;
+  background: var(--accent);
+  border: 0;
+  margin: 24px 0;
+  opacity: 0.6;
+}
+.rule-wavy {
+  height: 10px;
+  border: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'><path d='M0,5 Q12,0 24,5 T48,5' fill='none' stroke='%235C6B4A' stroke-width='1.2' stroke-linecap='round'/></svg>");
+  background-repeat: repeat-x;
+  background-size: 48px 10px;
+  background-position: center;
+  margin: 32px 0;
+  opacity: 0.7;
+}
+.rule-wavy.short { width: 120px; }
+
+/* ─── 写真・ポラロイド ───────────── */
+.photo {
+  position: relative;
+  background: transparent;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+.photo > img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.photo > picture { position: absolute; inset: 0; }
+.photo > picture > img { width: 100%; height: 100%; object-fit: cover; }
+.photo.deep { box-shadow: var(--shadow-deep); }
+
+.polaroid {
+  position: relative;
+  background: #F8F1DE;
+  padding: 12px 12px 44px 12px;
+  box-shadow: var(--shadow-deep);
+  display: flex; flex-direction: column;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.polaroid > .photo { box-shadow: none; flex: 1; min-height: 220px; }
+.polaroid > .caption {
+  position: absolute; left: 0; right: 0; bottom: 12px;
+  text-align: center;
+  font-family: "Yomogi", cursive;
+  font-size: 16px; color: var(--ink-soft);
+}
+.polaroid.tilt-l { transform: rotate(-2deg); }
+.polaroid.tilt-r { transform: rotate(2deg); }
+@media (hover: hover) {
+  .polaroid:hover {
+    transform: rotate(0);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.12), 0 28px 60px rgba(60,50,30,0.30);
+  }
+}
+
+/* ─── 装飾(切手・消印・封蝋・ピンメモ) ─── */
+.stamp-real {
+  position: relative;
+  display: inline-block;
+  background: var(--paper-light);
+  padding: 14px;
+  --notch: 6px;
+  --gap: 14px;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at var(--notch) var(--notch),
+      transparent 98%, #000) calc(-1 * var(--notch)) calc(-1 * var(--notch))
+      / var(--gap) var(--gap);
+  mask:
+    radial-gradient(circle var(--notch) at var(--notch) var(--notch),
+      transparent 98%, #000) calc(-1 * var(--notch)) calc(-1 * var(--notch))
+      / var(--gap) var(--gap);
+  filter: drop-shadow(0 4px 12px rgba(60,40,15,0.30));
+}
+.stamp-real .inner {
+  display: block; width: 100%; height: 100%;
+  border: 1px solid rgba(58,46,32,0.35);
+  padding: 6px;
+  position: relative;
+}
+.stamp-real img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.stamp-real .denomination {
+  position: absolute;
+  bottom: 4px; right: 6px;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+.postmark {
+  position: absolute;
+  width: 110px; height: 110px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-align: center;
+  line-height: 1.4;
+  text-transform: uppercase;
+  opacity: 0.55;
+  transform: rotate(-14deg);
+  pointer-events: none;
+  z-index: 6;
+}
+.postmark::before {
+  content: "";
+  position: absolute; inset: 8px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.wax {
+  position: relative;
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%,
+    #d8a553 0%, var(--wheat-gold) 35%, #8a6d2e 75%, #4d3a14 100%);
+  box-shadow:
+    0 4px 14px rgba(0,0,0,0.4),
+    inset 0 -4px 8px rgba(0,0,0,0.3),
+    inset 0 4px 6px rgba(255,255,255,0.18);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,235,210,0.95);
+  font-family: "Cormorant Garamond", serif; font-style: italic;
+  font-size: 32px; letter-spacing: 0.05em;
+}
+
+.note-pin {
+  position: relative;
+  display: inline-block;
+  padding: 18px 22px 14px;
+  background: #F5E9C1;
+  box-shadow:
+    0 6px 18px rgba(60,40,20,0.20),
+    0 1px 0 rgba(255,255,255,0.4) inset;
+  font-family: "Yomogi", cursive;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  transform: rotate(-2deg);
+}
+.note-pin::before {
+  content: "";
+  position: absolute;
+  top: -7px; left: 50%;
+  transform: translateX(-50%);
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 30%,
+      #ea7a6f 0%,
+      var(--rosa-pale) 40%,
+      #8a3b35 100%);
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.35),
+    inset 0 -2px 3px rgba(0,0,0,0.20);
+  z-index: 1;
+}
+.note-pin.tilt-r { transform: rotate(2deg); }
+
+/* ─── 章コンテナ ───────────────────── */
+.chapter {
+  position: relative;
+  width: 100%;
+  padding: 96px 24px;
+  overflow: hidden;
+}
+.chapter-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ─── 絵本見開き ───────────────────── */
+.spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--letter);
+  box-shadow: var(--shadow-letter);
+  min-height: 640px;
+  background-image:
+    linear-gradient(180deg, rgba(255,250,230,0.5), transparent 8%),
+    repeating-linear-gradient(0deg, transparent 0 47px, rgba(60,50,30,0.045) 47px 48px);
+}
+.spread::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  width: 80px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 50px 100% at center,
+    rgba(60,40,15,0.22), transparent 70%);
+  pointer-events: none;
+  z-index: 2;
+}
+.spread > .page {
+  position: relative;
+  padding: 56px 48px;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  z-index: 3;
+}
+
+/* ─── リンク・CTA ───────────────────── */
+.text-link {
+  font-family: "Shippori Mincho", serif;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+  transition: opacity 200ms ease;
+}
+.text-link:hover { opacity: 0.7; }
+
+/* ─── 出現演出(GSAPで上書きされる場合あり) ─── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 800ms ease-out, transform 800ms ease-out;
+}
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── レスポンシブ ─────────────────── */
+@media (max-width: 768px) {
+  .chapter { padding: 72px 20px; }
+  .spread {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .spread::before { display: none; }
+  .spread > .page { padding: 48px 28px; }
+  .page-num { top: 16px; left: 16px; font-size: 12px; }
+  .page-corner-fold::after { width: 40px; height: 40px; }
+}
+
+/* ─── reduced motion ─────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .fade-in { opacity: 1; transform: none; }
+}
+body[data-motion="reduced"] {
+  scroll-behavior: auto;
+}
+body[data-motion="reduced"] .fade-in,
+body[data-motion="reduced"] [data-fade] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+body[data-motion="reduced"] .scroll-hint .arrow {
+  animation: none !important;
+}
+
+/* ─── ゆっくり読む トグル ─────────── */
+.motion-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--paper-light);
+  border: 1px solid var(--rule-faint);
+  box-shadow: var(--shadow-soft);
+  font-family: "Yomogi", cursive;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
+  border-radius: 999px;
+}
+.motion-toggle:hover {
+  background: var(--paper-warm);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-deep);
+}
+.motion-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.motion-toggle[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--paper-light);
+  border-color: var(--accent);
+}
+.motion-toggle-icon {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* ─── Cover の切手位置(別コンポーネントStampに対する位置指定はglobalで) ─── */
+.cover-stamp {
+  position: absolute;
+  top: 40px;
+  right: 56px;
+  z-index: 6;
+}
+@media (max-width: 768px) {
+  .cover-stamp {
+    width: 80px !important;
+    height: 96px !important;
+    top: 20px;
+    right: 20px;
+  }
+}
+
+/* :focus-visible 共通 */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  .motion-toggle {
+    bottom: 16px;
+    right: 16px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/2026-04-25_logo_main_v1.jpg';
+
+interface Props {
+  width?: number;
+  height?: number;
+  rotate?: number;
+  denomination?: string;
+  class?: string;
+  style?: string;
+}
+
+const {
+  width = 110,
+  height = 130,
+  rotate = 0,
+  denomination = 'Petit Hermès',
+  class: className = '',
+  style = '',
+} = Astro.props;
+
+const inlineStyle = `width:${width}px; height:${height}px; transform: rotate(${rotate}deg); ${style}`;
+---
+<span class:list={['stamp-real', className]} style={inlineStyle} aria-hidden="true">
+  <span class="inner">
+    <Image
+      src={logo}
+      alt=""
+      widths={[120, 240]}
+      sizes={`${width}px`}
+    />
+    <span class="denomination">{denomination}</span>
+  </span>
+</span>

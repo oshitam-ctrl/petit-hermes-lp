@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import CoverLayout from './chapter-layouts/CoverLayout.astro';
+import SpreadLayout from './chapter-layouts/SpreadLayout.astro';
+import SectionLayout from './chapter-layouts/SectionLayout.astro';
+import CenteredLayout from './chapter-layouts/CenteredLayout.astro';
+import GalleryLayout from './chapter-layouts/GalleryLayout.astro';
+import EpilogueLayout from './chapter-layouts/EpilogueLayout.astro';
+
+interface Props {
+  chapter: CollectionEntry<'chapters'>;
+}
+
+const { chapter } = Astro.props;
+const layout = chapter.data.layout;
+---
+{layout === 'cover' && <CoverLayout chapter={chapter} />}
+{layout === 'spread' && <SpreadLayout chapter={chapter} />}
+{(layout === 'sectionLR' || layout === 'sectionRL') && <SectionLayout chapter={chapter} />}
+{layout === 'centered' && <CenteredLayout chapter={chapter} />}
+{layout === 'gallery' && <GalleryLayout chapter={chapter} />}
+{layout === 'epilogue' && <EpilogueLayout chapter={chapter} />}

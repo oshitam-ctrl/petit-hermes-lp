@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets';
+import mascotGroup from '../assets/mascot/2026-04-25_mascot_group_v1.png';
+import Stamp from './Stamp.astro';
+import Postmark from './Postmark.astro';
+import NotePin from './NotePin.astro';
+import PageNum from './PageNum.astro';
+---
+<section id="s0" class="cover paper paper-noise page-corner-fold">
+  <PageNum number="00" label="cover" />
+
+  <Stamp width={110} height={130} rotate={8} class="cover-stamp" />
+  <Postmark top="100px" right="172px" rotate={-14}>
+    Kitahiroshima<br>spring<br>2026
+  </Postmark>
+
+  <div class="cover-text fade-in" data-fade>
+    <span class="cover-eyebrow">a fairy tale from the abandoned school</span>
+    <h1 class="cover-title">プチヘルメース。</h1>
+    <p class="cover-sub">山あいの廃校から、あなたへ。</p>
+
+    <p class="opening">
+      山あいの廃校に、<br>
+      ひとつの台所があります。<br>
+      妖精たちが、<br>
+      酵母を起こす朝。<br>
+      私は、便りを書きはじめます。
+      <em>―― ようこそ、プチヘルメースへ。</em>
+    </p>
+
+    <a href="#s1" class="scroll-hint">
+      <span class="arrow">↓</span>
+      <span>つづきを読む</span>
+    </a>
+  </div>
+
+  <div class="cover-mascot fade-in" data-fade>
+    <Image
+      src={mascotGroup}
+      alt="廃校の校舎で過ごす少女と、薔薇・ローズマリー・苺・デイジーの妖精たち。プチヘルメース公式マスコット"
+      widths={[480, 720, 1080, 1440]}
+      sizes="(max-width: 768px) 92vw, 50vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="cover-mascot-label">Hermès layer ／ illustration</div>
+
+    <NotePin tilt="r" class="cover-note">
+      ようこそ、<br>
+      私の家へ。
+    </NotePin>
+  </div>
+</section>
+
+<style>
+  .cover {
+    position: relative;
+    min-height: 100vh;
+    padding: 80px 24px 64px;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 56px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .cover-stamp {
+    position: absolute;
+    top: 40px; right: 56px;
+    z-index: 6;
+  }
+  .cover-text {
+    display: flex; flex-direction: column;
+    gap: 24px;
+    position: relative;
+    z-index: 3;
+  }
+  .cover-eyebrow {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: clamp(13px, 1.3vw, 15px);
+    letter-spacing: 0.4em;
+    text-transform: lowercase;
+    color: var(--accent);
+  }
+  .cover-title {
+    font-family: "Shippori Mincho", serif;
+    font-weight: 500;
+    font-size: clamp(56px, 9vw, 104px);
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .cover-sub {
+    font-family: "Yomogi", cursive;
+    font-size: clamp(16px, 1.8vw, 22px);
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .opening {
+    font-family: "Yomogi", cursive;
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 2.1;
+    color: var(--ink-soft);
+    margin: 8px 0 0;
+    letter-spacing: 0.03em;
+  }
+  .opening em {
+    font-style: normal;
+    color: var(--accent);
+    display: block;
+    margin-top: 12px;
+    font-family: "Shippori Mincho", serif;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+  .scroll-hint {
+    margin-top: 24px;
+    display: flex; align-items: center; gap: 12px;
+    font-family: "Yomogi", cursive;
+    font-size: 15px;
+    color: var(--ink-faint);
+    text-decoration: none;
+    width: fit-content;
+  }
+  .scroll-hint:hover { color: var(--accent); }
+  .scroll-hint .arrow {
+    display: inline-block;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-hint .arrow { animation: none; }
+  }
+
+  .cover-mascot {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+  }
+  .cover-mascot :global(img) {
+    width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
+    filter: drop-shadow(0 12px 28px rgba(80,65,30,0.18));
+  }
+  .cover-mascot-label {
+    margin-top: 16px;
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 0.32em;
+    color: var(--ink-faint);
+  }
+  .cover-note {
+    position: absolute;
+    bottom: -16px; right: 40px;
+    z-index: 6;
+  }
+
+  @media (max-width: 768px) {
+    .cover {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 56px 20px 48px;
+    }
+    .cover > .cover-mascot { order: -1; }
+    .cover-stamp {
+      width: 80px !important; height: 96px !important;
+      top: 20px; right: 20px;
+    }
+    :global(.postmark) {
+      top: 60px !important; right: 70px !important;
+      width: 80px !important; height: 80px !important;
+      font-size: 9px !important;
+    }
+    .cover-note {
+      bottom: -8px; right: 16px;
+    }
+  }
+</style>
